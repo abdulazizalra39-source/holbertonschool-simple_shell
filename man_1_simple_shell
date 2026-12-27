@@ -1,0 +1,57 @@
+.TH HSH 1 "December 2026" "1.0" "Simple Shell manual"
+.SH NAME
+hsh \- simple UNIX command line interpreter
+.SH SYNOPSIS
+.B ./hsh
+.SH DESCRIPTION
+.B hsh
+is a simple UNIX command interpreter that reads commands from the standard
+input and executes them.
+It works in interactive mode, where it displays the prompt
+.B ($)
+and waits for a command, and in non\-interactive mode, where commands are
+piped or redirected to it.
+.PP
+Each line is split into words separated by spaces or tabs.
+The first word is the command and the other words are its arguments.
+If the command contains a slash, it is executed directly.
+Otherwise it is searched in the directories listed in the
+.B PATH
+environment variable.
+If the command cannot be found,
+.B fork
+is not called and an error is printed.
+.SH BUILT-IN COMMANDS
+.TP
+.B exit
+Exits the shell with the exit status of the last command executed.
+.TP
+.B env
+Prints the current environment.
+.SH EXIT STATUS
+Returns the exit status of the last command executed.
+127 is returned when a command is not found and 126 when it cannot be
+executed.
+.SH ERRORS
+Errors are printed on the standard error in the same format as
+.BR sh (1),
+using the name the shell was called with:
+.PP
+.RS
+.B ./hsh: 1: qwerty: not found
+.RE
+.SH EXAMPLES
+.nf
+$ ./hsh
+($) ls -l /tmp
+($) exit
+
+$ echo "/bin/ls" | ./hsh
+.fi
+.SH SEE ALSO
+.BR sh (1),
+.BR execve (2),
+.BR fork (2),
+.BR wait (2)
+.SH AUTHORS
+Abdulaziz Alrashed, Alaa Alotaibi
